@@ -1,6 +1,6 @@
 # Runs Plot Armor's community check (scripts/check_community_packs.ts in the private code
 # repository) on every pull request and on every push to main: the same rules the daily build
-# applies before signing a pack.
+# applies before signing a pack or a list of known spoiler pictures.
 #
 # The code repository is private, so it is read with PLOT_ARMOR_READ_TOKEN, a fine-grained token
 # that can only read its contents. GitHub withholds secrets from pull requests opened from forks,
@@ -41,5 +41,9 @@ jobs:
           node-version: "22"
       - run: npm ci --no-audit --no-fund --ignore-scripts
         working-directory: plot-armor
-      - run: node scripts/check_community_packs.ts --dir ../packs-repository/packs
+      # The published daily file, so a fingerprint file may name a generated pack; none at first.
+      - run: curl --fail --silent --show-error --location --output "$RUNNER_TEMP/daily.json" https://nickharder.github.io/plot-armor-site/daily.json || true
+      - run: >-
+          node scripts/check_community_packs.ts --dir ../packs-repository/packs
+          --fingerprints-dir ../packs-repository/fingerprints --daily "$RUNNER_TEMP/daily.json"
         working-directory: plot-armor
