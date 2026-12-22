@@ -9,7 +9,7 @@
    episode would show a name to someone who has not met it yet; leave a term out when unsure.
 4. Name yourself, and anyone who helped, in `credit`.
 5. Open a pull request. The check runs on it; fix what it reports. A maintainer reviews the terms
-   and merges, and the next daily build publishes the pack.
+   and merges, and the next weekly build publishes the pack.
 
 By contributing you agree that your pack is published under CC BY-SA 4.0.
 
@@ -22,6 +22,6 @@ By contributing you agree that your pack is published under CC BY-SA 4.0.
    description of what the picture shows, so a reviewer can tell it spoils.
 3. List only pictures that spoil: a death, a reveal, an ending. Posters, cast photos and ordinary
    stills are for the picture match, not this list.
-4. Open a pull request. The check runs on it; a maintainer reviews and merges, and the next daily
+4. Open a pull request. The check runs on it; a maintainer reviews and merges, and the next weekly
    build publishes the list, fingerprints only.
 
